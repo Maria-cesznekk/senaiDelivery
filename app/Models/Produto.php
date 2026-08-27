@@ -6,16 +6,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class Produto extends Model
 {
-    protected $fillable= [
+    protected $fillable = [
         'categotia_id',
-            'nome',
-            'descricao',
-            'preco',
-            'caminho_imagem',
-            'ativo',
-            'destaque'
+        'nome',
+        'descricao',
+        'preco',
+        'caminho_imagem',
+        'ativo',
+        'destaque'
     ];
-    public function categotia(){
+    public function categoria()
+    {
         return $this->belongsTo(Categoria::class);
     }
 }

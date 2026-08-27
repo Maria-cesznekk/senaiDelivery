@@ -6,84 +6,87 @@ use App\Models\Categoria;
 use App\Models\Produto;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Mockery\Exception\NoMatchingExpectationException;
 
 class ProdutoSeeder extends Seeder
 {
-
+    /**
+     * Run the database seeds.
+     */
     public function run(): void
     {
         $produtos = [
             'Lanches' => [
                 [
-                    'nome' => 'X-Burguer',
-                    'descricao' => 'pao, hamburguer, queijo e molho especial',
-                    'preco' => 18.90,
+                    'nome' => 'X-Burger',
+                    'descricao' => 'Pão, hambúrguer, 
+                queijo e molho especial',
+                    'preco' => '18.90',
                     'destaque' => true
                 ],
-
                 [
                     'nome' => 'X-Bacon',
-                    'descricao' => 'pao, hamburguer, queijo, beicon e  salada',
-                    'preco' => 18.90,
+                    'descricao' => 'Pão, hambúrguer, 
+                queijo, bacon e salada',
+                    'preco' => 24.90,
                     'destaque' => true
                 ],
             ],
 
+            'Porções' => [
 
-            'Porçoes' => [
                 [
-                    'nome' => 'Batata frita',
-                    'descricao' => 'prçao de batata frita',
+                    'nome' => 'Batata Frita',
+                    'descricao' => 'Porção de Batata frita ',
                     'preco' => 22.90,
                     'destaque' => false
                 ],
                 [
-                    'nome' => 'Calabresa a cebolada',
-                    'descricao' => 'calabresa fatiada com cebola',
+                    'nome' => 'Calabresa Acebolada',
+                    'descricao' => 'Calabresa fatiada com
+                 cebola',
                     'preco' => 29.90,
                     'destaque' => true
                 ],
             ],
 
+            'Bebidas' => [
 
-            'bebidas' => [
                 [
-                    'nome' => 'refrigerante',
-                    'descricao' => 'refrigerante lata',
+                    'nome' => 'Refrigerante',
+                    'descricao' => 'Refrigerante Lata',
                     'preco' => 6.00,
-                    'destaque' => true
+                    'destaque' => false
                 ],
                 [
-                    'nome' => 'suco de laranja',
-                    'descricao' => 'suco de laranja',
+                    'nome' => 'Suco de Laranja',
+                    'descricao' => 'Suco natural de laranja',
                     'preco' => 10.00,
                     'destaque' => true
                 ],
             ],
 
+            'Sobremesas' => [
 
-            'sobremesas' => [
                 [
-                    'nome' => 'pudim',
-                    'descricao' => 'fatia de pudim',
+                    'nome' => 'Pudim',
+                    'descricao' => 'Fatia de pudim',
                     'preco' => 9.90,
-                    'destaque' => true
+                    'destaque' => false
                 ],
                 [
-                    'nome' => 'sorvete',
-                    'descricao' => 'sorvete com cobertura',
+                    'nome' => 'Sorvete',
+                    'descricao' => 'Sorvete com cobertura',
                     'preco' => 10.00,
                     'destaque' => true
                 ],
             ],
-
         ];
-        foreach ($produtos as $nomeCtegoria => $itens) {
-            $categoria = Categoria::where('nome', $nomeCtegoria)->firsotOrFall();
 
+        foreach ($produtos as $nomeCategoria => $itens) {
+            $categoria = Categoria::where('nome', $nomeCategoria)->firstOrFail();
+    
             foreach ($itens as $produto) {
-                Produto::ceate(
+                Produto::create(
                     [
                         'categoria_id' => $categoria->id,
                         'nome' => $produto['nome'],
@@ -91,7 +94,7 @@ class ProdutoSeeder extends Seeder
                         'preco' => $produto['preco'],
                         'caminho_imagem' => null,
                         'ativo' => true,
-                        'destaque' => $produto['destaque'],
+                        'destaque' => $produto['destaque']
                     ]
                 );
             }

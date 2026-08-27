@@ -19,24 +19,24 @@ class CategoriaSeeder extends Seeder
             'ativo' => true,
             'ordem_exibicao' => 1
         ]);
-        
+
         Categoria::create([
             'nome' => 'Porções',
             'descricao' => 'Porções Diversas',
             'ativo' => true,
             'ordem_exibicao' => 2
         ]);
-        
+
         Categoria::create([
             'nome' => 'Bebidas',
-            'descricao' => 'Bebidas Diversos',
+            'descricao' => 'Bebidas Diversas',
             'ativo' => true,
             'ordem_exibicao' => 3
         ]);
 
         Categoria::create([
-            'nome' => 'Sobremesa',
-            'descricao' => 'Sobremesas Diversos',
+            'nome' => 'Sobremesas',
+            'descricao' => 'Sobremesas Diversas',
             'ativo' => true,
             'ordem_exibicao' => 4
         ]);
