@@ -56,14 +56,10 @@
             </h2>
         </div>
         <div class="card-body">
-            @if(ultimosProdutos->isEmty())
-            <p class="text-secondary mb-0">
-                Nenhum produtos cadastrado
-            </p>
-            @else
+
             <div class="table-responsive">
                 <table class="table table-hover align-middle md-0">
-                    <table>
+                    <thead>
                         <tr>
                             <th>Produto</th>
                             <th>Categorias</th>
@@ -71,16 +67,25 @@
                             <th>Status</th>
                             <th>Destaque</th>
                             <th>Cadastro em</th>
-
                         </tr>
-                    </table>
+                    </thead>
                     <tbody>
-                        @foreach($ultimosProdutos as $produtos)
+                        @foreach($ultimosProdutos as $produto)
                         <tr>
                             <td>{{$produto->nome}}</td>
                             <td>{{$produto->categoria->nome}}</td>
-
-
+                            <td>{{$produto->preco}}</td>
+                            <td>
+                                <span class="badge {{$produto->ativo ? 'text-bg-success' : 'text-bg-secondary'}}">
+                                    {{$produto->ativo?'Ativo' : 'Inativo'}}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge {{$produto->destaque ? 'text-bg-danger' : 'text-bg-light'}}">
+                                    {{$produto->destaque ? 'Sim' : 'Não'}}
+                                </span>
+                            </td>
+                            <td>{{$produto->created_at->format('d/m/Y H:i')}}</td>
                         </tr>
                         @endforeach
                     </tbody>
